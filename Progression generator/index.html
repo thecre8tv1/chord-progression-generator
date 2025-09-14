@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chord Progression Generator</title>
+
+  <!-- Link to CSS, Manifest, and set theme colors -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4A90E2">
+
+  <!-- Apple-specific meta tags for a native-like experience -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Chord Progression Generator</h1>
+      <p>Click the button to generate a four-chord progression.</p>
+    </header>
+    
+    <main>
+      <button id="generate-btn">Generate</button>
+      <div id="progression-display" class="progression">
+        <!-- Chords will be displayed here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Link to your main JavaScript file -->
+  <script src="main.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then(registration => {
+            console.log('Service Worker registered successfully.');
+          })
+          .catch(error => {
+            console.error('Service Worker registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>
